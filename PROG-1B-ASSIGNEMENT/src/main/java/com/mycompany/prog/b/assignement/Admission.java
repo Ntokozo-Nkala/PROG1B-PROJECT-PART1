@@ -12,7 +12,10 @@ public class Admission {
     private static final int col = 5;
     private static Inpatient[][] wardBeds = new Inpatient[row][col];
     
-    
+
+    //Registers patients
+    //Prevents duplicate ID registration
+    //Validates the category entered
     public static String registerPatient(String patientId, String firstName, String lastName, int age, String gender, String medicalCondition, String categoryInput) {
         for (int i = 0; i < patientRecordsArray.size(); i++) {
         if (patientRecordsArray.get(i).getPatientId().equalsIgnoreCase(patientId)) {
@@ -34,7 +37,8 @@ public class Admission {
     patientRecordsArray.add(newPatient);
     return "Patient registered successfully";
 }
-    
+
+    //Displays the searched patient's information
     public static String searchPatientById(String patientId) {
       for (int i = 0; i < patientRecordsArray.size(); i++) {
         if (patientRecordsArray.get(i).getPatientId().equalsIgnoreCase(patientId)) {
@@ -50,7 +54,10 @@ public class Admission {
         return "No patient found with ID: " + patientId;
     }
    
-    
+
+    //Allocates a bed to INPATIENTS only + ensures that the patient is an INPATIENT or not
+    //Prevents double allocation of bed to one person
+    //If the ward is full, it doesnt allocate a bed 
     public static String allocateBed(String patientId) {
     Patient foundPatient = null;
     for (int i = 0; i < patientRecordsArray.size(); i++) {
@@ -85,6 +92,7 @@ public class Admission {
     return "Error: Only inpatients can be allocated a bed!";
 }
 
+    //It allows the update of patients
     public static String updatePatient(String updateId, String newFirstName, String newLastName, String newGender, int newAge, String newMedicalCondition) {
         for (int i = 0; i < patientRecordsArray.size(); i++) {
             Patient currentPatient = patientRecordsArray.get(i);
@@ -99,7 +107,9 @@ public class Admission {
         }
         return "Error: Patient not found for updating.";
     }
-    
+
+    //Deletes Patient by ID
+    //It automatically removes a deleted INPATIENT from the wardBed array
     public static String deletePatientById(String patientId) {
     for (int i = 0; i < patientRecordsArray.size(); i++) { 
             Patient currentPatient = patientRecordsArray.get(i);
@@ -113,7 +123,8 @@ public class Admission {
         }
         return "Error: Patient not found.";
     }
-    
+
+    //Displays all registered patients from the array
     public static void displayAllPatients(){
     if (patientRecordsArray.isEmpty()) {
         System.out.println("No patients are currently registered in the system.");
@@ -129,10 +140,11 @@ public class Admission {
         System.out.println("Gender: " + patient.getGender());
         System.out.println("Medical Condition: " + patient.getMedicalCondition());
         System.out.println("Category: " + patient.getPatientCategory());
-        System.out.println("===============================");
+        System.out.println("==================================");
     }
 }
-    
+
+    // method releases the bed once patient is discharded
     public static String releaseBed(String patientId) {
     for (int row = 0; row < wardBeds.length; row++) {
         for (int col = 0; col < wardBeds[row].length; col++) {
@@ -148,17 +160,19 @@ public class Admission {
     return "Error: Patient ID " + patientId + " is not assigned to any bed.";
 }
 
+    //Displays ward layout
     public static void displayWardLayout(){
     System.out.println("\n----- Ward Layout ------");
-    for (int r = 0; r < wardBeds.length; r++) {
-        for (int c = 0; c < wardBeds[r].length; c++) {
-            int bedNumber = (r * wardBeds[r].length) + c + 1;
+    for (int row = 0; row < wardBeds.length; row++) {
+        for (int col = 0; col < wardBeds[row].length; col++) {
+            int bedNumber = (row * wardBeds[row].length) + col + 1;
             System.out.print(String.format("[B%02d] ", bedNumber));
         }
         System.out.println();
     }
 }
     
+    //Displays the available beds
     public static void displayAvailableBeds() {
     System.out.println("\n ------Available Beds-----");
     boolean found = false;
@@ -176,11 +190,11 @@ public class Admission {
     }
     System.out.println();
 }
-    
+
+    //Displays the occupied beds
     public static void displayOccupiedBeds() {
     System.out.println("\n------ Occupied Beds -------");
     boolean found = false;
-
     for (int row = 0; row < wardBeds.length; row++) {
         for (int col = 0; col < wardBeds[row].length; col++) {
             if (wardBeds[row][col] != null) {
@@ -194,11 +208,13 @@ public class Admission {
         System.out.println("No beds are currently occupied.");
     }
 }
-    
+
+    //Prints the total number of registered patients
     public static void displayTotalRegisteredPatients(){
     System.out.println("\nTotal Registered Patients: " + patientRecordsArray.size());
 }
-    
+
+    //Prints the total beds occupied
     public static void displayTotalOccupiedBeds() {
     int occupiedBedCount = 0;
     for (int row = 0; row < wardBeds.length; row++) {
@@ -210,7 +226,8 @@ public class Admission {
     }
     System.out.println("\nTotal Occupied Beds: " + occupiedBedCount + " out of 20");
 }
-    
+
+    //Prints the ward occupancy in % format
     public static void displayWardOccupancyPercentage(){
     int occupiedBedCount = 0;
     int totalWardBeds = wardBeds.length * wardBeds[0].length;
@@ -224,7 +241,8 @@ public class Admission {
     double occupancyPercentage = ((double) occupiedBedCount / totalWardBeds) * 100.0;
     System.out.println(String.format("\nWard Occupancy Percentage: %.2f%%", occupancyPercentage));
 }
-    
+
+    //Prints the ward report
     public static void displayWardReport() {
      int occupiedBeds = 0;
     for (int row = 0; row < wardBeds.length; row++) {
@@ -241,7 +259,8 @@ public class Admission {
     System.out.println("Occupied Beds: " + occupiedBeds);
     System.out.println("Available Beds: " + availableBeds);
 }
-    
+
+    //Sorts patients by surname
    public static void sortPatientsBySurname() {
     for (int currentIndex = 1; currentIndex < patientRecordsArray.size(); currentIndex++) {
         Patient keyPatient = patientRecordsArray.get(currentIndex);

@@ -166,11 +166,15 @@ public class Admission {
     for (int row = 0; row < wardBeds.length; row++) {
         for (int col = 0; col < wardBeds[row].length; col++) {
             int bedNumber = (row * wardBeds[row].length) + col + 1;
-            System.out.print(String.format("[B%02d] ", bedNumber));
+           if (wardBeds[row][col] == null) {
+                System.out.print(String.format("[B%02d] ", bedNumber));
+            } else {
+                System.out.print(String.format("[B%02d OCCUPIED] ", bedNumber));
+            }
         }
         System.out.println();
-    }
 }
+    }    
     
     //Displays the available beds
     public static void displayAvailableBeds() {

@@ -159,10 +159,6 @@ Maven Surefire reports are generated in:
 target/surefire-reports/
 ```
 
-## Continuous Integration
-
-The GitHub Actions workflow in `.github/workflows/admission.yml` runs on pushes and manual workflow dispatches. It packages the project and runs the Maven test suite.
-
 ## Data Persistence
 
 This is an in-memory application. Patient and ward records exist only while the program process is running. Restarting the application clears all registered patients and bed assignments.
@@ -174,15 +170,3 @@ This is an in-memory application. Patient and ward records exist only while the 
 - The update operation updates name, gender, age, and medical condition fields.
 - Maven test dependencies use JUnit Jupiter 5.10.3.
 - The current workflow setup specifies JDK 22, while the Maven configuration specifies Java release 25; use JDK 25 locally to match `pom.xml` or update the workflow and compiler release to a common supported JDK version.
-
-## Contributing
-
-1. Create a feature branch.
-2. Make focused changes.
-3. Add or update JUnit tests for behavior changes.
-4. Run `mvn test`.
-5. Open a pull request with a clear description of the change.
-
-## License
-
-No license is currently specified for this repository. All rights remain with the repository owner unless a license is added.
